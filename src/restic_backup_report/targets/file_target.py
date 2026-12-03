@@ -36,11 +36,9 @@ class FileTarget(Target):
         try:
             with open(self.path, 'a') as f:
                 f.write(report.render())
-                
+
         except Exception as e:
-            raise TargetError("Failed to send report to target",
-                e.with_traceback())
-        
+            raise TargetError("Failed to send report to target", str(e))
 
 
     @staticmethod

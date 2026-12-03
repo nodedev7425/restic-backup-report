@@ -17,6 +17,5 @@ def get_master_key() -> str | None:
             return f.readline().strip()
     except (FileNotFoundError, PermissionError, OSError) as exc:
         raise MasterKeyError(
-            "RESTIC_BACKUP_REPORT_MASTER_KEY_FILE is not accessible: "
-            f"{exc}"
-        ) from exc
+            "RESTIC_BACKUP_REPORT_MASTER_KEY_FILE is not accessible",
+            str(exc))

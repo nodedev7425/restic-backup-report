@@ -82,10 +82,9 @@ class EmailTarget(Target):
                 server.login(self.sender, self.password)
                 server.send_message(msg)
                 server.close()
-                
+
         except Exception as e:
-            raise TargetError("Failed to send report to target",
-                e.with_traceback())
+            raise TargetError("Failed to send report to target", str(e))
 
 
     @staticmethod
