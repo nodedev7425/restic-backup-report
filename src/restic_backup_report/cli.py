@@ -4,7 +4,7 @@ import logging
 from typing import Any
 
 from restic_backup_report.errors.command_error import CommandError
-from restic_backup_report.utils.console import print_error
+from restic_backup_report.utils.console import print_error, print_warn
 
 from .types import file_path
 
@@ -151,6 +151,12 @@ def run_cli() -> int:
         )
 
         return 1
+
+    except KeyboardInterrupt:
+
+        print_warn("Command execution interrupted")
+        
+        raise SystemExit(130) from None
 
     except Exception:
 

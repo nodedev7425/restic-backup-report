@@ -62,22 +62,17 @@ def add(args) -> None:
                 if not writer.is_secret_valid(master_key): # type: ignore
                     raise MasterKeyError("Invalid master key")
 
-                try:
-                    name = request_attribute("repository name", InputType.TEXT)
+                name = request_attribute("repository name", InputType.TEXT)
 
-                    if writer.has_repository(name):
-                        raise ConfigValidationError("Repository already exists")
+                if writer.has_repository(name):
+                    raise ConfigValidationError("Repository already exists")
 
-                    display_name = request_attribute("display name", InputType.TEXT)
-                    path = request_attribute("repository path", InputType.DIRECTORY)
-                    password = request_attribute("repository password", InputType.PASSWORD)
-                    report = request_attribute("report", InputType.SELECT, values=["daily", "weekly", "monthly", "yearly"])
-                    frequency = request_attribute("backup frequency", InputType.RRULE, timezone=ZoneInfo(writer.read_general_config().timezone))
-                    tolerance = request_attribute("backup tolerance (in hours)", InputType.INTEGER)
-
-                except KeyboardInterrupt:
-                    print_warn("Command execution interrupted")
-                    return
+                display_name = request_attribute("display name", InputType.TEXT)
+                path = request_attribute("repository path", InputType.DIRECTORY)
+                password = request_attribute("repository password", InputType.PASSWORD)
+                report = request_attribute("report", InputType.SELECT, values=["daily", "weekly", "monthly", "yearly"])
+                frequency = request_attribute("backup frequency", InputType.RRULE, timezone=ZoneInfo(writer.read_general_config().timezone))
+                tolerance = request_attribute("backup tolerance (in hours)", InputType.INTEGER)
 
                 writer.add_repository(
                     master_key,  # type: ignore
