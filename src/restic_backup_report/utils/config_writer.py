@@ -1,7 +1,11 @@
 import base64
+from contextlib import contextmanager
 from datetime import datetime
 import os
+from pathlib import Path
 import secrets
+import tempfile
+from typing import Iterator, TextIO
 from zoneinfo import ZoneInfo
 
 from dateutil.rrule import rrule, rrulestr
@@ -79,6 +83,41 @@ class ConfigWriter:
         return plaintext.decode("utf-8")
 
 
+    @contextmanager
+    def _atomic_write(self) -> Iterator[TextIO]:
+
+        path = Path(self.path).resolve()
+
+        fd, temp_path = tempfile.mkstemp(
+            dir=path.parent,
+            prefix=f".{path.name}.",
+            suffix=".tmp"
+        )
+
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+
+                yield f
+
+                f.flush()
+                os.fsync(f.fileno())
+
+            os.replace(temp_path, path)
+
+            dir_fd = os.open(
+                path.parent,
+                os.O_RDONLY | os.O_DIRECTORY
+            )
+
+            try:
+                os.fsync(dir_fd)
+            finally:
+                os.close(dir_fd)
+
+        finally:
+            Path(temp_path).unlink(missing_ok=True)
+
+
     """
         Global
     """    
@@ -119,7 +158,7 @@ class ConfigWriter:
 
         rendered = config_template.render(**data)
 
-        with open(self.path, "w") as f:
+        with self._atomic_write() as f:
             f.write(rendered)
 
         return master_key
@@ -205,7 +244,7 @@ class ConfigWriter:
             config["repositories"] = []
         config["repositories"].append(repository)
 
-        with open(self.path, "w", encoding="utf-8") as f:
+        with self._atomic_write() as f:
             yaml.dump(config, f)
 
 
@@ -309,7 +348,7 @@ class ConfigWriter:
             config["targets"] = []
         config["targets"].append(target_root)
 
-        with open(self.path, "w", encoding="utf-8") as f:
+        with self._atomic_write() as f:
             yaml.dump(config, f)
 
 
@@ -351,7 +390,9 @@ class ConfigWriter:
 
         return target_type(yaml_target)
 
-
+    # TODO global YAML config defintion
+    # TODO global config lock
+    
     """
         Storage
     """
@@ -388,7 +429,7 @@ class ConfigWriter:
             config["storages"] = []
         config["storages"].append(storage_root)
 
-        with open(self.path, "w", encoding="utf-8") as f:
+        with self._atomic_write() as f:
             yaml.dump(config, f)
    
 
