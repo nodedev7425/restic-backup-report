@@ -7,6 +7,7 @@ from enum import IntEnum
 
 from packaging.version import Version
 
+from restic_backup_report.errors.restic_error import ResticError
 from restic_backup_report.models.repository import Repository
 
 from restic_backup_report.app_info import RESTIC_CLI_MIN_VERSION, RESTIC_REPO_MIN_VERSION
@@ -16,10 +17,6 @@ from src.restic_backup_report.models.snapshot import Snapshot
 class ResticErrorCode(IntEnum):
     REPOSITORY_NOT_FOUND = 10
     WRONG_PASSWORD = 12
-
-
-class ResticError(Exception):
-    pass
 
 
 class ResticManager:

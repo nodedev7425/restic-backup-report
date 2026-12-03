@@ -142,7 +142,7 @@ def run_cli() -> int:
 
         logging.error(
             "Command failed: %s",
-            e
+            e.log_message
         )
 
         logging.debug(

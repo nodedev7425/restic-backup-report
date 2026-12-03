@@ -2,12 +2,14 @@ import os
 import shutil
 import subprocess
 
+from restic_backup_report.errors.shell_error import ShellError
+
 
 @staticmethod
 def get_partition_of_folder(path: str) -> str:
 
     if not os.path.exists(path):
-        raise ValueError("Illegal path")
+        raise ShellError(f"The path '{path}' does not exist")
 
     result: str = subprocess.run(
         ["df", path],
@@ -22,7 +24,7 @@ def get_partition_of_folder(path: str) -> str:
 def get_mountpoint_of_partition(part: str) -> str:
 
     if not os.path.exists(part):
-        raise ValueError("Illegal partition")
+        raise ShellError(f"The partition '{part}' does not exist")
 
     result: str = subprocess.run(
         ["df", part],
@@ -38,7 +40,7 @@ def get_mountpoint_of_partition(part: str) -> str:
 def get_partition_size(part: str) -> str:
 
     if not os.path.exists(part):
-        raise ValueError("Illegal partition")
+        raise ShellError(f"The partition '{part}' does not exist")
 
     result: str = subprocess.run(
         ["df", "-h", part],
@@ -54,7 +56,7 @@ def get_partition_size(part: str) -> str:
 def get_partition_usage(part: str) -> float:
 
     if not os.path.exists(part):
-        raise ValueError("Illegal partition")
+        raise ShellError(f"The partition '{part}' does not exist")
 
     result: str = subprocess.run(
         ["df", part],
@@ -72,7 +74,7 @@ def get_partition_usage(part: str) -> float:
 def get_folder_size(path: str) -> str:
 
     if not os.path.exists(path):
-        raise ValueError("Illegal path")
+        raise ShellError(f"The path '{path}' does not exist")
 
     result: str = subprocess.run(
         ["du", "-hs", path],

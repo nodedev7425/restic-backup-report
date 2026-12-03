@@ -2,6 +2,7 @@ import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 
+from restic_backup_report.errors.target_error import TargetError
 from restic_backup_report.reports.base_report import Report
 from restic_backup_report.targets.base_target import Target
 from restic_backup_report.utils.console import InputType, request_attribute
@@ -57,30 +58,34 @@ class EmailTarget(Target):
 
 
     def send(self, report: Report, format_name: str) -> None:
+        try:
+            msg = MIMEMultipart()
+            msg['From'] = self.sender
+            msg['To'] = self.recipient
+            msg['Subject'] = 'Test'
 
-        msg = MIMEMultipart()
-        msg['From'] = self.sender
-        msg['To'] = self.recipient
-        msg['Subject'] = 'Test'
+            body = report.render()
 
-        body = report.render()
+            match format_name:
+                case "plaintext":
+                    mime_type='plain'
+                case "html":
+                    mime_type='html'
+                case _:
+                    mime_type='plain'
 
-        match format_name:
-            case "plaintext":
-                mime_type='plain'
-            case "html":
-                mime_type='html'
-            case _:
-                mime_type='plain'
+            msg.attach(MIMEText(body, mime_type, 'utf-8'))
 
-        msg.attach(MIMEText(body, mime_type, 'utf-8'))
+            # TODO: Support different formats
 
-        # TODO: Support different formats
-
-        with smtplib.SMTP_SSL(self.smtp_server, self.smtp_port) as server:
-            server.login(self.sender, self.password)
-            server.send_message(msg)
-            server.close()
+            with smtplib.SMTP_SSL(self.smtp_server, self.smtp_port) as server:
+                server.login(self.sender, self.password)
+                server.send_message(msg)
+                server.close()
+                
+        except Exception as e:
+            raise TargetError("Failed to send report to target",
+                e.with_traceback())
 
 
     @staticmethod

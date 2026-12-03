@@ -1,3 +1,4 @@
+import logging
 import threading
 import traceback
 
@@ -7,6 +8,7 @@ from zoneinfo import ZoneInfo
 
 from operator import itemgetter
 
+from restic_backup_report.errors.target_error import TargetError
 from restic_backup_report.models.general_config import GeneralConfig
 from restic_backup_report.models.snapshot_report import SnapshotReport
 from restic_backup_report.models.storage import Storage
@@ -15,6 +17,7 @@ from restic_backup_report.reports.base_report import Report, ReportFormatRegiste
 
 from restic_backup_report.targets.base_target import Target
 
+from restic_backup_report.utils.console import print_error
 from restic_backup_report.utils.restic import Repository, ResticManager
 
 from restic_backup_report.models.repository import Repository, ReportType
@@ -239,9 +242,17 @@ class Reporter:
 
             for target in self.targets:
                 try:
-                    target.send(self.reports[target.format], ReportFormatRegister.get_name(target.format))
-                except Exception as e:
-                    print(e)
-                    continue
+                    target.send(self.reports[target.format], 
+                        ReportFormatRegister.get_name(target.format))
+
+                except TargetError as e:
+
+                    print_error(e.cli_message)
+                    
+                    logging.error(
+                        "Sending report failed: %s",
+                        e.log_message
+                    )       
+                    
         finally:
             self.done.set()

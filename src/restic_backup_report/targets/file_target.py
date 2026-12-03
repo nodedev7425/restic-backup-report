@@ -1,3 +1,4 @@
+from restic_backup_report.errors.target_error import TargetError
 from restic_backup_report.reports.base_report import Report
 from restic_backup_report.utils.console import request_attribute
 
@@ -32,10 +33,14 @@ class FileTarget(Target):
 
 
     def send(self, report: Report) -> None:
-        super().send(report)
-
-        with open(self.path, 'a') as f:
-            f.write(report.render())
+        try:
+            with open(self.path, 'a') as f:
+                f.write(report.render())
+                
+        except Exception as e:
+            raise TargetError("Failed to send report to target",
+                e.with_traceback())
+        
 
 
     @staticmethod
