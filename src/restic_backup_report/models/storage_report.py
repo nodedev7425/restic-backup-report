@@ -10,8 +10,6 @@ class UsageState(Enum):
 
 @dataclass
 class StorageReport:
-
-
     success: bool = True
     path: str = ""
     folder_size: str = ""

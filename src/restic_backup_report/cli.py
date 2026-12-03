@@ -123,10 +123,6 @@ def parse_args(parser: argparse.ArgumentParser) -> Any:
     return parser.parse_args()
 
 
-def cli_cleanup(status: int) -> int:
-    return status
-
-
 def run_cli() -> int:
 
     parser = argparse.ArgumentParser(
@@ -154,11 +150,7 @@ def run_cli() -> int:
             exc_info=True
         )
 
-        return cli_cleanup(1)
-
-    except KeyboardInterrupt:
-
-        return cli_cleanup(0)
+        return 1
 
     except Exception:
 
@@ -172,4 +164,4 @@ def run_cli() -> int:
             "Unexpected error"
         )
 
-        return cli_cleanup(1)
+        return 1

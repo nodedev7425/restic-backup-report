@@ -5,10 +5,7 @@ from datetime import tzinfo
 
 @dataclass
 class SecretConfig:
-
-
     hash: str = None
-    
 
     @classmethod
     def from_dict(cls, data: dict) -> "SecretConfig":

@@ -29,7 +29,7 @@ def setup(args) -> None:
     if writer.has_target(target.name):
         raise ConfigValidationError("Target already exists")
 
-    writer.add_target(target, master_key) # type: ignore
+    writer.add_target(target, master_key)
     
 
 def test(args) -> None:

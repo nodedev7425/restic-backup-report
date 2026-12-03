@@ -47,11 +47,6 @@ def generate(args) -> None:
     except PermissionError as e:
         print_error(str(e))
 
-    except Exception as e:
-        print_error(
-            f"Unexpected error. Please report this issue:\n{e}"
-        )
-
 
 def add(args) -> None:
     try:
@@ -101,8 +96,6 @@ def add(args) -> None:
                     name, path, warning_percent, critical_percent
                 )
 
-
-
     except ConfigValidationError as e:
         print_error(
             f"\n{e}"
@@ -111,10 +104,6 @@ def add(args) -> None:
         print_error(
             f"\n{e}"
         ) 
-    except Exception as e:
-        print_error(
-            f"Unexpected error. Please report this issue:\n{e}"
-        )
 
 
 def remove(args) -> None:

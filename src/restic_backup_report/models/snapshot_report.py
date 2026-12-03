@@ -6,7 +6,5 @@ from restic_backup_report.models.snapshot import Snapshot
 
 @dataclass
 class SnapshotReport:
-
-
     relevant: bool = True
     snapshot: Snapshot = None

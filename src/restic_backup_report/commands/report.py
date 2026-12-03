@@ -3,6 +3,7 @@ import traceback
 
 from queue import Empty, Queue
 
+from restic_backup_report.errors.command_error import CommandError
 from rich.progress import BarColumn, Progress, TaskID, TaskProgressColumn
 from rich.live import Live
 from rich.console import Group
@@ -96,7 +97,7 @@ def report(args) -> None:
             reporter.done.wait()
 
         reporter_thread.join()
-        
+
     except ValueError as e:
         print_error(
             f"\n{e}"
@@ -104,8 +105,4 @@ def report(args) -> None:
     except MasterKeyError as e:
         print_error(
             f"\n{e}"
-        )
-    except Exception:
-        print_error(
-            f"\n{traceback.format_exc()}"
         )

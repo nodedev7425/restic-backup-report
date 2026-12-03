@@ -6,8 +6,6 @@ from restic_backup_report.models.snapshot_report import SnapshotReport
 
 @dataclass
 class RepositoryReport:
-
-    
     success: bool = True
     incompatible: bool = False
     integrity: bool | None = None

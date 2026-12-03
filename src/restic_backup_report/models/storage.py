@@ -3,13 +3,10 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Storage:
-
-
     name: str
     path: str
     warning_percent: int
     critical_percent: int
-
 
     @classmethod
     def from_dict(cls, data: dict) -> "Storage":
