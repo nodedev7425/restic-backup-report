@@ -192,7 +192,7 @@ class Reporter:
                             report.finish_repository(repository, False)
 
                 except Exception as e:
-                    print(e)
+                    print(e) # TODO add logging
                     for report in self.reports.values():
                         report.finish_repository(repository, False)
                     continue
@@ -233,7 +233,7 @@ class Reporter:
                         report.finish_storage(storage)
 
                 except Exception as e:
-                    print(e)
+                    print(e) # TODO add logging
                     for report in self.reports.values():
                         report.finish_storage(storage, False)
                     continue

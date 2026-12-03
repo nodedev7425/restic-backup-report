@@ -55,7 +55,7 @@ def print_error(error: str) -> None:
 def print_warn(warn: str):
     console.print(
         f"[light_slate_blue]([/light_slate_blue]"
-        f"[bold yellow]Error[/bold yellow]"
+        f"[bold yellow]Warning[/bold yellow]"
         f"[light_slate_blue])[/light_slate_blue] "
         f"{escape(warn)}"
     )
